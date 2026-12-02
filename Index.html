@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Health Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #182230;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+h1 {
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #687586;
+    margin-bottom: 25px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px #00000008;
+    margin-bottom: 20px;
+}
+
+.label {
+    color: #687586;
+    font-size: 14px;
+}
+
+.number {
+    font-size: 30px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.green {
+    color: #159b75;
+}
+
+.blue {
+    color: #4786d8;
+}
+
+.charts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.chart-box {
+    height: 280px;
+}
+
+h2 {
+    font-size: 19px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    padding: 13px 10px;
+    text-align: left;
+    border-bottom: 1px solid #e7edf3;
+}
+
+th {
+    background: #f5f8fc;
+    color: #687586;
+}
+
+.rest {
+    color: #687586;
+}
+
+@media(max-width: 800px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .charts {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 450px) {
+    body {
+        padding: 12px;
+    }
+
+    .number {
+        font-size: 24px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>สุขภาพของฉัน</h1>
+<p class="subtitle">
+Personal Health Dashboard | 7–13 กันยายน
+<br>น้ำหนักตัว 85 กิโลกรัม
+</p>
+
+<!-- KPI -->
+<div class="grid">
+
+<div class="card">
+    <div class="label">วันที่ออกกำลังกาย</div>
+    <div class="number green">4 วัน</div>
+    <small>เป้าหมาย 5 วัน/สัปดาห์</small>
+</div>
+
+<div class="card">
+    <div class="label">เวลาออกกำลังกายรวม</div>
+    <div class="number blue">110 นาที</div>
+    <small>1 ชั่วโมง 50 นาที</small>
+</div>
+
+<div class="card">
+    <div class="label">ชั่วโมงนอนเฉลี่ย</div>
+    <div class="number">6.89 ชม.</div>
+    <small>เป้าหมาย 7–9 ชั่วโมง</small>
+</div>
+
+<div class="card">
+    <div class="label">น้ำดื่มเฉลี่ย</div>
+    <div class="number green">1.73 ลิตร</div>
+    <small>เฉลี่ยต่อวัน</small>
+</div>
+
+</div>
+
+<!-- GRAPHS -->
+<h2>แนวโน้มสุขภาพ 7 วัน</h2>
+
+<div class="charts">
+
+<div class="card">
+    <h2>ชั่วโมงการนอน</h2>
+    <div class="chart-box">
+        <canvas id="sleepChart"></canvas>
+    </div>
+</div>
+
+<div class="card">
+    <h2>ปริมาณน้ำดื่ม</h2>
+    <div class="chart-box">
+        <canvas id="waterChart"></canvas>
+    </div>
+</div>
+
+</div>
+
+<!-- DAILY ACTIVITIES -->
+<div class="card">
+<h2>กิจกรรมประจำวัน</h2>
+
+<div style="overflow-x:auto">
+<table>
+<thead>
+<tr>
+    <th>วันที่</th>
+    <th>กิจกรรม</th>
+    <th>เวลา</th>
+    <th>การนอน</th>
+    <th>น้ำดื่ม</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+    <td>7 ก.ย.</td>
+    <td>วิ่ง</td>
+    <td>30 นาที</td>
+    <td>7.2 ชม.</td>
+    <td>1.8 ลิตร</td>
+</tr>
+
+<tr>
+    <td>8 ก.ย.</td>
+    <td>ปั่นจักรยาน</td>
+    <td>45 นาที</td>
+    <td>6.5 ชม.</td>
+    <td>1.5 ลิตร</td>
+</tr>
+
+<tr>
+    <td>9 ก.ย.</td>
+    <td class="rest">พัก</td>
+    <td>-</td>
+    <td>7.5 ชม.</td>
+    <td>1.8 ลิตร</td>
+</tr>
+
+<tr>
+    <td>10 ก.ย.</td>
+    <td>วิ่ง</td>
+    <td>20 นาที</td>
+    <td>6.5 ชม.</td>
+    <td>1.5 ลิตร</td>
+</tr>
+
+<tr>
+    <td>11 ก.ย.</td>
+    <td>วิ่ง</td>
+    <td>15 นาที</td>
+    <td>7 ชม.</td>
+    <td>1.6 ลิตร</td>
+</tr>
+
+<tr>
+    <td>12 ก.ย.</td>
+    <td class="rest">พัก</td>
+    <td>-</td>
+    <td>6.5 ชม.</td>
+    <td>2 ลิตร</td>
+</tr>
+
+<tr>
+    <td>13 ก.ย.</td>
+    <td class="rest">พัก</td>
+    <td>-</td>
+    <td>7 ชม.</td>
+    <td>1.9 ลิตร</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+</div>
+
+<script>
+
+// ข้อมูล 7 วัน
+const days = [
+    "7 ก.ย.",
+    "8 ก.ย.",
+    "9 ก.ย.",
+    "10 ก.ย.",
+    "11 ก.ย.",
+    "12 ก.ย.",
+    "13 ก.ย."
+];
+
+const sleep = [
+    7.2, 6.5, 7.5, 6.5, 7, 6.5, 7
+];
+
+const water = [
+    1.8, 1.5, 1.8, 1.5, 1.6, 2, 1.9
+];
+
+// กราฟชั่วโมงนอน
+new Chart(
+    document.getElementById("sleepChart"),
+    {
+        type: "line",
+
+        data: {
+            labels: days,
+
+            datasets: [{
+                label: "ชั่วโมงนอน",
+                data: sleep,
+                borderColor: "#4786d8",
+                backgroundColor: "#4786d822",
+                fill: true,
+                tension: 0.4
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            scales: {
+                y: {
+                    min: 5.5,
+                    max: 8
+                }
+            }
+        }
+    }
+);
+
+// กราฟปริมาณน้ำดื่ม
+new Chart(
+    document.getElementById("waterChart"),
+    {
+        type: "bar",
+
+        data: {
+            labels: days,
+
+            datasets: [{
+                label: "ปริมาณน้ำ (ลิตร)",
+                data: water,
+                backgroundColor: "#159b75",
+                borderRadius: 7
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 2.5
+                }
+            }
+        }
+    }
+);
+
+</script>
+
+</body>
+</html>
